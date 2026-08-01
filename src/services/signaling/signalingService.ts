@@ -11,11 +11,8 @@ export class SignalingService {
   private handlers: ((msg: SignalMessage) => void)[] = [];
 
   constructor() {
-    // In production, this should point to your hosted signaling server URL.
-    // For local dev, assuming server is running on localhost:3000
-    // But since this is a mobile app connecting across network, it needs the actual IP of the server.
-    // For prototyping, we can default to localhost, but it will need to be configured.
-    const serverUrl = 'http://localhost:3000'; 
+    // Signaling server hosted on Render. Override via VITE_SIGNALING_SERVER_URL env variable if needed.
+    const serverUrl = import.meta.env.VITE_SIGNALING_SERVER_URL || 'https://tapshare-f986.onrender.com';
     this.socket = io(serverUrl);
 
     this.socket.on('signal', (data: SignalMessage) => {
